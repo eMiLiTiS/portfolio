@@ -1,0 +1,589 @@
+/* ------------------------------------
+   VARIABLES
+------------------------------------ */
+
+:root {
+    --bg: #f5f5f7;
+    --bg-alt: #ffffff;
+    --text: #111111;
+    --muted: #666666;
+    --accent: #0070c9;
+    --card: #ffffff;
+    --border: #e0e0e0;
+    --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.08);
+
+    --transition-speed: 0.28s ease;
+}
+
+body.dark {
+    --bg: #050509;
+    --bg-alt: #0c0c12;
+    --text: #f5f5f7;
+    --muted: #aaaaaa;
+    --accent: #4ea8ff;
+    --card: #14141f;
+    --border: #2a2a3a;
+    --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Smooth transitions for theme changes */
+* {
+    transition: background-color var(--transition-speed), color var(--transition-speed), border-color var(--transition-speed);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* ------------------------------------
+   BODY
+------------------------------------ */
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* ------------------------------------
+   HEADER
+------------------------------------ */
+
+.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 1.5rem;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    background: rgba(245, 245, 247, 0.72);
+    border-bottom: 1px solid var(--border);
+}
+
+body.dark .main-header {
+    background: rgba(5, 5, 9, 0.65);
+}
+
+.logo {
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    font-size: 1.05rem;
+}
+
+.main-nav {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.95rem;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--muted);
+    padding: 0.3rem 0.5rem;
+    border-radius: 6px;
+    transition: color var(--transition-speed), background var(--transition-speed);
+}
+
+.main-nav a:hover {
+    color: var(--text);
+    background: rgba(0, 0, 0, 0.04);
+}
+
+.header-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.icon-button {
+    border: 1px solid var(--border);
+    background: transparent;
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: var(--transition-speed);
+}
+
+.icon-button:hover {
+    background: var(--border);
+}
+
+/* ------------------------------------
+   GENERAL LAYOUT
+------------------------------------ */
+
+main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+}
+
+.section {
+    margin-top: 3.2rem;
+}
+
+.section-header h2 {
+    margin: 0;
+    font-size: 1.7rem;
+}
+
+.section-header p {
+    margin: 0.25rem 0 1.75rem;
+    color: var(--muted);
+}
+
+/* ------------------------------------
+   HERO
+------------------------------------ */
+
+.hero {
+    display: flex;
+    align-items: center;
+    min-height: 70vh;
+    padding-block: 2rem;
+}
+
+.hero-content {
+    max-width: 640px;
+}
+
+.hero-kicker {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    margin: 0.5rem 0;
+}
+
+.hero-subtitle {
+    color: var(--muted);
+    max-width: 560px;
+}
+
+.hero-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 0.75rem;
+}
+
+.hero-cv {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center; /* centra todo en la fila */
+    flex-wrap: wrap;
+}
+
+.cv-link {
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: var(--accent);
+    transition: var(--transition-speed);
+}
+
+.cv-link:hover {
+    opacity: 0.6;
+}
+
+/* ------------------------------------
+   BUTTONS
+------------------------------------ */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    padding: 0.6rem 1.4rem;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: var(--transition-speed);
+}
+
+.btn.primary {
+    background: var(--text);
+    color: var(--bg);
+}
+
+.btn.primary:hover {
+    opacity: 0.75;
+}
+
+.btn.ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn.ghost:hover {
+    background: var(--border);
+}
+
+/* ------------------------------------
+   ABOUT ME
+------------------------------------ */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+}
+
+.about-photo img {
+    width: 100%;
+    border-radius: 24px;
+    box-shadow: var(--shadow-soft);
+}
+
+/* ------------------------------------
+   PROJECTS
+------------------------------------ */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.75rem;
+}
+
+.project-card {
+    background: var(--card);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition-speed);
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.12);
+}
+
+.project-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.project-content {
+    padding: 1.1rem 1.25rem 1.3rem;
+}
+
+.project-tech {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.project-links {
+    margin-top: 0.75rem;
+    display: flex;
+    gap: 0.75rem;
+}
+
+.project-links .link {
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: var(--accent);
+    transition: var(--transition-speed);
+}
+
+.project-links .link:hover {
+    opacity: 0.6;
+}
+
+/* ------------------------------------
+   SKILLS
+------------------------------------ */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+}
+
+.skill-item {
+    padding: 0.8rem 1rem;
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.9rem;
+    transition: var(--transition-speed);
+}
+
+.skill-item:hover {
+    transform: translateY(-3px);
+}
+
+/* ------------------------------------
+   CONTACT
+------------------------------------ */
+
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* ------------------------------------
+   FOOTER
+------------------------------------ */
+
+.main-footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 1.5rem 2rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: var(--muted);
+    transition: var(--transition-speed);
+}
+
+.footer-links a:hover {
+    color: var(--text);
+}
+
+/* ------------------------------------
+   SCROLL ANIMATIONS
+------------------------------------ */
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ------------------------------------
+   RESPONSIVE
+------------------------------------ */
+
+@media (max-width: 768px) {
+    .main-header {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        padding-top: 2rem;
+        min-height: 60vh;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* CV SECTION (APPLE STYLE) */
+
+.hero-cv {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Botón principal más grande */
+.cv-main-btn {
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+}
+
+/* Enlaces secundarios */
+.cv-downloads {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.cv-downloads .cv-link {
+    font-size: 0.90rem;
+    text-decoration: none;
+    color: var(--accent);
+}
+
+.cv-divider {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* Modo oscuro */
+body.dark .cv-downloads .cv-link {
+    color: var(--accent);
+}
+
+/* SECCIÓN CV APPLE STYLE */
+
+.cv-section {
+    margin-top: 3.5rem;
+}
+
+.cv-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 2rem 2.5rem;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border);
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.cv-card h2 {
+    margin-bottom: 1.2rem;
+}
+
+.cv-main-btn {
+    padding: 0.75rem 2rem;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.cv-downloads {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.cv-downloads .cv-link {
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: var(--accent);
+}
+
+.cv-divider {
+    color: var(--muted);
+}
+
+/* DARK MODE */
+body.dark .cv-card {
+    background: var(--bg-alt);
+}
+
+/* FIX: Botones visibles en modo oscuro */
+body.dark .icon-button {
+    border: 1px solid #ffffff33; /* borde claro */
+    color: #f5f5f7;              /* texto claro */
+}
+
+body.dark #theme-toggle {
+    color: #f5f5f7;              /* icono claro */
+}
+
+body.dark #lang-toggle {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.2);
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+}
+
+/* Al pasar el ratón */
+body.dark .icon-button:hover {
+    background: #ffffff22;
+}
+
+/* === MODALES === */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.25s ease;
+    z-index: 90;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -55%);
+    width: 90%;
+    max-width: 560px;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 100;
+}
+
+.modal.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%);
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    font-size: 1.2rem;
+    color: var(--text);
+}
+
+.modal p {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* DARK MODE */
+body.dark .modal {
+    background: var(--bg-alt);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
